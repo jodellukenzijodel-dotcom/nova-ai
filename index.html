@@ -24,5 +24,19 @@ document.addEventListener('click', event => {
     alert('Cette mission existe déjà.');
   }
 }, true);
+const manifestLink = document.createElement('link');
+manifestLink.rel = 'manifest';
+manifestLink.href = './manifest.json';
+document.head.appendChild(manifestLink);
 
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => {
+      console.log('NOVA AI PWA active');
+    })
+    .catch(error => {
+      console.error('Erreur PWA', error);
+    });
+  }
+    
 </script></body></html>
